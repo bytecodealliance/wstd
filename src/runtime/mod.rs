@@ -14,7 +14,20 @@
 #![deny(missing_debug_implementations, nonstandard_style)]
 #![warn(missing_docs, unreachable_pub)]
 
-pub use ::async_task::Task;
+mod task {
+    mod sys {
+        #[cfg(target_env = "p2")]
+        pub(super) mod p2;
+        #[cfg(target_env = "p3")]
+        pub(super) mod p3;
+    }
+    #[cfg(target_env = "p2")]
+    pub use sys::p2::*;
+    #[cfg(target_env = "p3")]
+    pub use sys::p3::*;
+}
+
+pub use task::Task;
 
 #[cfg(target_env = "p2")]
 mod block_on;
@@ -48,24 +61,19 @@ where
 }
 
 #[cfg(target_env = "p3")]
-pub use ::async_task::Runnable;
-#[cfg(target_env = "p3")]
 pub use wasip3::wit_bindgen::block_on;
 
 /// Spawn a `Future` as a `Task` on the WASI 0.3 async runtime.
+///
+/// The future runs concurrently with, and within the same component model
+/// task as, the caller. See [`Task`] for details.
+///
+/// Panics if called from outside an async export or [`block_on`].
 #[cfg(target_env = "p3")]
 pub fn spawn<F, T>(fut: F) -> Task<T>
 where
     F: std::future::Future<Output = T> + 'static,
     T: 'static,
 {
-    let (runnable, task) = async_task::spawn_local(fut, |runnable: Runnable| {
-        // Scheduling the task is accomplished by spawning a future which
-        // executes the `run` method.
-        wasip3::spawn_local(async move {
-            let _ = runnable.run();
-        });
-    });
-    runnable.schedule();
-    task
+    Task::from_inner(wasip3::spawn_local(fut))
 }

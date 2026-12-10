@@ -1,6 +1,7 @@
 use super::REACTOR;
 
-use async_task::{Runnable, Task};
+use super::Task;
+use async_task::Runnable;
 use core::future::Future;
 use core::pin::Pin;
 use core::task::{Context, Poll, Waker};
@@ -266,7 +267,7 @@ impl Reactor {
     /// Caller must ensure that the Task<T> does not outlive the Future F or
     /// F::Output T.
     #[allow(unsafe_code)]
-    pub(crate) unsafe fn spawn_unchecked<F, T>(&self, fut: F) -> Task<T>
+    pub(crate) unsafe fn spawn_unchecked<F, T>(&self, fut: F) -> async_task::Task<T>
     where
         F: Future<Output = T>,
     {
@@ -292,9 +293,8 @@ impl Reactor {
     {
         // Safety: 'static constraints satisfy the lifetime requirements
         #[allow(unsafe_code)]
-        unsafe {
-            self.spawn_unchecked(fut)
-        }
+        let task = unsafe { self.spawn_unchecked(fut) };
+        Task::from_inner(task)
     }
 
     pub(super) fn pop_ready_list(&self) -> Option<Runnable> {
