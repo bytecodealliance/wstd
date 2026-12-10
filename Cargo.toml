@@ -97,7 +97,7 @@ test-log = { version = "0.2", features = ["trace"] }
 tower-service = "0.3.3"
 ureq = { version = "3.1", default-features = false, features = ["json"] }
 wasip2 = "1.0"
-wasip3 = "0.8"
+wasip3 = "0.11"
 wstd = { path = ".", version = "=0.6.8" }
 wstd-axum-macro = { path = "./axum/macro", version = "=0.6.8" }
 wstd-macro = { path = "./macro", version = "=0.6.8" }
