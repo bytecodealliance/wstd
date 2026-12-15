@@ -38,11 +38,6 @@ wasip2.workspace = true
 
 [target.'cfg(all(target_os = "wasi", target_env = "p3"))'.dependencies]
 wasip3 = { workspace = true, features = ["async-spawn", "http-compat"] }
-# Not used directly: enables cross-task wakeups in the copy of wit-bindgen
-# used by wasip3, so a task spawned in one component model task can be woken
-# from another. Must be kept semver-compatible with wasip3's wit-bindgen
-# dependency so that the two unify.
-wit-bindgen = { workspace = true, features = ["inter-task-wakeup"] }
 
 [dev-dependencies]
 anyhow.workspace = true
@@ -102,8 +97,7 @@ test-log = { version = "0.2", features = ["trace"] }
 tower-service = "0.3.3"
 ureq = { version = "3.1", default-features = false, features = ["json"] }
 wasip2 = "1.0"
-wasip3 = "0.11"
-wit-bindgen = { version = "0.64", default-features = false }
+wasip3 = "0.12"
 wstd = { path = ".", version = "=0.6.8" }
 wstd-axum-macro = { path = "./axum/macro", version = "=0.6.8" }
 wstd-macro = { path = "./macro", version = "=0.6.8" }
