@@ -58,7 +58,7 @@ members = [
 resolver = "2"
 
 [workspace.package]
-version = "0.6.8"
+version = "0.7.0"
 edition = "2024"
 license = "Apache-2.0 WITH LLVM-exception"
 repository = "https://github.com/bytecodealliance/wstd"
@@ -98,9 +98,9 @@ tower-service = "0.3.3"
 ureq = { version = "3.1", default-features = false, features = ["json"] }
 wasip2 = "1.0"
 wasip3 = "0.12"
-wstd = { path = ".", version = "=0.6.8" }
-wstd-axum-macro = { path = "./axum/macro", version = "=0.6.8" }
-wstd-macro = { path = "./macro", version = "=0.6.8" }
+wstd = { path = ".", version = "=0.7.0" }
+wstd-axum-macro = { path = "./axum/macro", version = "=0.7.0" }
+wstd-macro = { path = "./macro", version = "=0.7.0" }
 
 [package.metadata.docs.rs]
 all-features = true
